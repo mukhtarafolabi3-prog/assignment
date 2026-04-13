@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fountain University Portal</title>
+
+<style>
+body{
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    color: green;
+    text-align: center;
+}
+
+p{
+    text-align: center;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    gap: 15px;
+    background-color: white;
+    box-shadow: 0px 0px 5px rgba(3, 3, 3, 0.1);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+label{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+input, select{
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button{
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: green;
+    color: white;
+    cursor: pointer;
+}
+
+small{
+    text-align: center;
+    color: blue;
+    cursor: pointer;
+}
+
+
+#registerForm{
+    display: none; 
+}
+
+.login-wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#loginForm{
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+ #loader{
+            background-color: Black ;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            z-index: 9999;
+            width: 100%;
+            height: 100vh;
+            
+        }
+        .spin{
+            width: 50px;
+            height: 50px;
+            animation: spinner 2s infinite;
+            border-radius: 50%;
+            border: 3px solid white;
+            border-top: 3px solid black;
+
+        }
+
+        @keyframes spinner {
+            from{transform: rotate(0deg);}
+            to{transform: rotate(360deg);}
+            
+        }
+</style>
+</head>
+
+<body>
+
+
+<form id="registerForm">
+    <h1>Fountain University, Osogbo</h1>
+    <p>Faith, Knowledge & Service</p>
+    <p>Candidate Registration</p>
+    <p>welcome</p>
+
+    <label>Select Admission Round
+        <select id="admission">
+            <option>UTME 2025/2026</option>
+            <option>Direct Entry 2025/2026</option>
+        </select>
+    </label>
+
+    <label>Select Programme
+        <select id="programme">
+            <option>Computer Science</option>
+            <option>Business Admin</option>
+            <option>English Language</option>
+            <option>Mathematics</option>
+        </select>
+    </label>
+
+    <label>Full Name
+        <input type="text" id="name">
+    </label>
+
+    <label>Phone Number
+        <input type="text" id="phone">
+    </label>
+
+    <label>Email
+        <input type="email" id="email">
+    </label>
+
+    <label>Confirm Email
+        <input type="email" id="confirmEmail">
+    </label>
+
+    <label>Password
+        <input type="password" id="password">
+    </label>
+
+  <button type="submit">Enroll</button>
+    <small id="goTOlogin">Go to Login</small>
+</form>
+
+
+<div class="login-wrapper">
+    <form id="loginForm">
+        <h1>Fountain University, Osogbo</h1>
+
+        <label>Email
+            <input type="email" id="loginEmail">
+        </label>
+
+        <label>Password
+            <input type="password" id="loginPassword">
+        </label>
+
+<button type="submit">Login</button>
+        <small id="goToRegister">Go to Register</small>
+    </form>
+</div>
+
+     <div id="loader">
+        <div class="spin"></div>
+    </div>
+
+<script>
+
+const goTOlogin = document.getElementById('goTOlogin');
+const goToRegister = document.getElementById('goToRegister');
+
+const register = document.getElementById('registerForm');
+const login = document.getElementById('loginForm');
+
+goTOlogin.addEventListener('click', () => {
+    register.style.display = "none";
+    login.style.display = "flex";
+});
+
+goToRegister.addEventListener('click', () =>{
+    register.style.display = "flex";
+    login.style.display = "none";
+});
+
+const regAdmission = document.getElementById('admission');
+const regProgramme = document.getElementById('programme');
+const regName = document.getElementById('name');
+const regPhone = document.getElementById('phone');
+const regEmail = document.getElementById('email');
+const regConfirmEmail = document.getElementById('confirmEmail');
+const regPassword = document.getElementById('password');
+
+register.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const admission = regAdmission.value.trim();
+    const programme = regProgramme.value.trim();
+    const name = regName.value.trim();
+    const phone = regPhone.value.trim();
+    const email = regEmail.value.trim();
+    const confirmEmail = regConfirmEmail.value.trim();
+    const password = regPassword.value.trim();
+
+    if (!admission || !programme || !name || !phone || !email || !confirmEmail || !password) {
+        alert("Fill in all details");
+        return;
+    }
+
+    if (email !== confirmEmail) {
+        alert("Emails do not match");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters");
+        return;
+    }
+
+   loader.style.display = "flex";
+
+    localStorage.setItem('admission', admission);
+    localStorage.setItem('programme', programme);
+    localStorage.setItem('name', name);
+    localStorage.setItem('phone', phone);
+    localStorage.setItem('email', email);
+    localStorage.setItem('password', password);
+
+    setTimeout(() => {
+        register.reset();
+         loader.style.display = "none";
+       
+        alert(`Account created successfully ${name}`);
+    }, 2000);
+});
+
+const loginForm = document.getElementById('loginForm');
+const loginEmail = document.getElementById('loginEmail');
+const loginPassword = document.getElementById('loginPassword');
+const loader = document.getElementById('loader');
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const email = loginEmail.value.trim();
+    const password = loginPassword.value.trim();
+
+    const savedEmail = localStorage.getItem('email');
+    const savedPassword = localStorage.getItem('password');
+    const savedName = localStorage.getItem('name');
+
+    if (!email || !password) {
+        alert("Please fill in login details");
+        return;
+    }
+if (email === savedEmail && password === savedPassword) {
+    alert(`Login successful Welcome ${savedName}`);
+    window.location.href = "dasboard.html"; 
+} else {
+    alert("Invalid email or password");
+}
+    
+});
+
+
+const shopass =  localStorage.getItem('password') + localStorage.getItem('email');
+console.log(shopass)
+    
+
+</script>
+
+</body>
+</html>
